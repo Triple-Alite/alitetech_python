@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+{% block content %}
+<main>
+  <!-- Hero -->
+  <section class="w-full bg-white border-b border-[#dfe3ec]">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+      <p class="text-[14px] font-medium text-[#3f80c1] mb-4">{{ event.organizer }} · {{ event.theme }}</p>
+      <h1 class="font-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-bold leading-[1.06] text-[#171622] max-w-2xl">
+        Your Python Journey Starts Here.
+      </h1>
+      <p class="mt-6 text-[17px] leading-[1.65] text-[#515866] max-w-[60ch]">
+        Discover the world of programming through practical, hands-on Python training. Join ALITETECH
+        for a beginner-friendly workshop designed to help you move from zero programming experience
+        to building your first Python projects.
+      </p>
+      <p class="mt-6 text-[14px] font-medium text-[#171622]">
+        {{ event.date_label }} · FUT Minna, Niger State · {{ event.format_label }} · {{ event.registration_fee_label }} Registration
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3.5">
+        <a href="{% url 'events:register' %}" {% if registration_url %}target="_blank" rel="noopener noreferrer"{% endif %} class="inline-flex items-center rounded-[4px] bg-[#3f80c1] px-6 py-3 text-[15px] font-semibold text-white hover:bg-[#326ea9]">
+          Register for Free
+        </a>
+        <a href="#curriculum" class="inline-flex items-center rounded-[4px] border border-[#dfe3ec] px-6 py-3 text-[15px] font-semibold text-[#171622] hover:bg-[#f4f5f8]">
+          Explore Curriculum
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-20 border-b border-[#dfe3ec]">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-5">
+        <h2 class="font-display text-[32px] font-bold text-[#171622]">Built for True Beginners.</h2>
+        <p class="mt-4 text-[16px] leading-[1.7] text-[#515866]">
+          No previous programming experience is required. Hosted at {{ event.location_name }},
+          attendance is limited to {{ event.expected_participants }} participants with
+          {{ event.instructor_count }} instructors and mentors.
+        </p>
+      </div>
+      <div class="lg:col-span-7 divide-y divide-[#dfe3ec] border-t border-b border-[#dfe3ec]">
+        <div class="py-5"><h3 class="font-semibold">What Python Is</h3><p class="mt-1 text-[#515866]">A readable, general-purpose language used in web apps, automation, data analysis, and education.</p></div>
+        <div class="py-5"><h3 class="font-semibold">Who Should Attend</h3><p class="mt-1 text-[#515866]">{{ event.target_audience }}, including FUT Minna students and external community learners.</p></div>
+        <div class="py-5"><h3 class="font-semibold">Why ALITETECH</h3><p class="mt-1 text-[#515866]">Promoting Python programming, digital literacy, and practical technology education in Nigeria.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Outcomes -->
+  <section id="outcomes" class="bg-[#f4f5f8] py-20 border-b border-[#dfe3ec]">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+      <h2 class="font-display text-[32px] font-bold text-[#171622] mb-10">What You Will Learn</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {% for item in outcomes %}
+          <article class="rounded-[6px] bg-white border border-[#dfe3ec] p-6">
+            <span class="font-mono text-[13px] text-[#3f80c1]">{{ item.order|stringformat:"02d" }}</span>
+            <h3 class="mt-2 text-[17px] font-semibold text-[#171622]">{{ item.title }}</h3>
+            <p class="mt-2 text-[14.5px] text-[#515866]">{{ item.description }}</p>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Curriculum -->
+  <section id="curriculum" class="py-20 border-b border-[#dfe3ec]" x-data="{ day: 1 }">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4 pb-8 border-b border-[#dfe3ec]">
+        <div>
+          <h2 class="font-display text-[32px] font-bold text-[#171622]">Two-Day Curriculum</h2>
+          <p class="mt-2 text-[#515866]">Day 1: {{ day1_hours }} hrs · Day 2: {{ day2_hours }} hrs of instruction.</p>
+        </div>
+        <div class="inline-flex rounded-[4px] bg-[#f4f5f8] p-1 border border-[#dfe3ec]">
+          <button type="button" @click="day = 1" :class="day === 1 ? 'bg-[#171622] text-white' : 'text-[#515866]'" class="rounded-[3px] px-4 py-2 text-[14px] font-semibold">Day 1 · May 8</button>
+          <button type="button" @click="day = 2" :class="day === 2 ? 'bg-[#171622] text-white' : 'text-[#515866]'" class="rounded-[3px] px-4 py-2 text-[14px] font-semibold">Day 2 · May 9</button>
+        </div>
+      </div>
+      <div x-show="day === 1" class="divide-y divide-[#dfe3ec]">
+        {% for mod in day1_modules %}
+          <div class="py-6 grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-3 font-mono text-[13px] text-[#3f80c1]">{{ mod.duration_minutes }} min</div>
+            <div class="lg:col-span-5"><h3 class="text-[18px] font-semibold">{{ mod.title }}</h3><p class="mt-1 text-[#515866]">{{ mod.summary }}</p></div>
+            <div class="lg:col-span-4 text-[14px] text-[#515866]"><strong>Lab:</strong> {{ mod.practical_lab }}</div>
+          </div>
+        {% endfor %}
+      </div>
+      <div x-show="day === 2" x-cloak class="divide-y divide-[#dfe3ec]">
+        {% for mod in day2_modules %}
+          <div class="py-6 grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-3 font-mono text-[13px] text-[#3f80c1]">{{ mod.duration_minutes }} min</div>
+            <div class="lg:col-span-5"><h3 class="text-[18px] font-semibold">{{ mod.title }}</h3><p class="mt-1 text-[#515866]">{{ mod.summary }}</p></div>
+            <div class="lg:col-span-4 text-[14px] text-[#515866]"><strong>Lab:</strong> {{ mod.practical_lab }}</div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Schedule -->
+  <section id="schedule" class="bg-[#f4f5f8] py-20 border-b border-[#dfe3ec]" x-data="{ sday: 1 }">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="font-display text-[32px] font-bold text-[#171622]">Workshop Schedule</h2>
+          <p class="mt-2 text-[#515866]">{% if event.schedule_confirmed %}Confirmed timetable.{% else %}Sample schedule — final timetable will be confirmed.{% endif %}</p>
+        </div>
+        <div class="inline-flex rounded-[4px] bg-white p-1 border border-[#dfe3ec]">
+          <button type="button" @click="sday = 1" :class="sday === 1 ? 'bg-[#3f80c1] text-white' : 'text-[#515866]'" class="rounded-[3px] px-4 py-2 text-[14px] font-semibold">Day 1</button>
+          <button type="button" @click="sday = 2" :class="sday === 2 ? 'bg-[#3f80c1] text-white' : 'text-[#515866]'" class="rounded-[3px] px-4 py-2 text-[14px] font-semibold">Day 2</button>
+        </div>
+      </div>
+      <div class="overflow-x-auto rounded-[6px] bg-white border border-[#dfe3ec]">
+        <table class="w-full min-w-[640px] text-left border-collapse">
+          <thead class="bg-[#fafbfc] border-b border-[#dfe3ec] text-[13px] text-[#515866]">
+            <tr><th class="py-3 px-4">Time (WAT)</th><th class="py-3 px-4">Session</th><th class="py-3 px-4">Description</th><th class="py-3 px-4">Facilitator</th></tr>
+          </thead>
+          <tbody x-show="sday === 1" class="divide-y divide-[#dfe3ec] text-[14px]">
+            {% for row in day1_schedule %}
+              <tr class="{% if row.is_break %}bg-[#f8f9fb] text-[#515866]{% endif %}"><td class="py-3.5 px-4 font-mono whitespace-nowrap">{{ row.time_range }}</td><td class="py-3.5 px-4 font-semibold">{{ row.session }}</td><td class="py-3.5 px-4 text-[#515866]">{{ row.description }}</td><td class="py-3.5 px-4 text-[#515866]">{{ row.facilitator }}</td></tr>
+            {% endfor %}
+          </tbody>
+          <tbody x-show="sday === 2" x-cloak class="divide-y divide-[#dfe3ec] text-[14px]">
+            {% for row in day2_schedule %}
+              <tr class="{% if row.is_break %}bg-[#f8f9fb] text-[#515866]{% endif %}"><td class="py-3.5 px-4 font-mono whitespace-nowrap">{{ row.time_range }}</td><td class="py-3.5 px-4 font-semibold">{{ row.session }}</td><td class="py-3.5 px-4 text-[#515866]">{{ row.description }}</td><td class="py-3.5 px-4 text-[#515866]">{{ row.facilitator }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instructors -->
+  <section id="instructors" class="py-20 border-b border-[#dfe3ec]">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+      <h2 class="font-display text-[32px] font-bold text-[#171622] mb-10">Instructors &amp; Mentors</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for ins in instructors %}
+          <article class="rounded-[6px] border border-[#dfe3ec] overflow-hidden bg-white">
+            <div class="aspect-[4/3] bg-[#f4f5f8] flex items-center justify-center text-[#6d7688] font-mono text-[12px]">
+              {% if ins.photo %}
+                <img src="{{ ins.photo.url }}" alt="{{ ins.name }}" class="w-full h-full object-cover object-top" />
+              {% else %}
+                Slot {{ ins.order|stringformat:"02d" }} · Photo TBC
+              {% endif %}
+            </div>
+            <div class="p-6">
+              <h3 class="text-[18px] font-semibold">{{ ins.name }}</h3>
+              <p class="mt-1 text-[14px] text-[#3f80c1]">{{ ins.title }}</p>
+              <p class="mt-3 text-[14px] text-[#515866]">{{ ins.bio }}</p>
+              {% if ins.skills_list %}<p class="mt-4 pt-3 border-t border-[#dfe3ec] text-[13px] text-[#515866]">{{ ins.skills_list|join:" · " }}</p>{% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Registration Band -->
+  <section id="register" class="bg-[#171622] text-white py-20">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+      <div>
+        <h2 class="font-display text-[clamp(1.85rem,3.5vw,2.75rem)] font-bold">Ready to Start Your Python Journey?</h2>
+        <p class="mt-3 text-[#cbd1de] max-w-xl">Secure your place at the {{ event.event_name }}. Registration is completely free, but spaces are limited.</p>
+        <p class="mt-4 text-[14px] text-[#a9b1c2]">{{ event.expected_participants }} spaces · {{ event.registration_fee_label }} · {{ event.date_label }} · FUT Minna</p>
+      </div>
+      <div>
+        <a href="{% url 'events:register' %}" {% if registration_url %}target="_blank" rel="noopener noreferrer"{% endif %} class="inline-flex rounded-[4px] bg-[#3f80c1] px-7 py-3.5 text-[15px] font-semibold text-white hover:bg-[#326ea9] whitespace-nowrap">
+          Register Now – It's Free
+        </a>
+        {% if whatsapp_group_url %}
+          <a href="{{ whatsapp_group_url }}" target="_blank" rel="noopener noreferrer" class="mt-3 block text-center rounded-[4px] border border-white/25 bg-white/5 px-6 py-2.5 text-[14px] font-semibold text-white hover:bg-white/15 whitespace-nowrap">
+            Join WhatsApp Group
+          </a>
+        {% endif %}
+        <p class="mt-3 text-[13px] text-[#b4bccd]">All attendees agree to our <a href="{% url 'events:code_of_conduct' %}" class="underline text-white">Code of Conduct</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="bg-[#f4f5f8] py-20 border-b border-[#dfe3ec]">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-4"><h2 class="font-display text-[32px] font-bold">Frequently Asked Questions</h2></div>
+      <div class="lg:col-span-8 divide-y divide-[#dfe3ec] border-t border-b border-[#dfe3ec]">
+        {% for faq in faqs %}
+          <details class="py-5">
+            <summary class="font-semibold text-[#171622] cursor-pointer">{{ faq.question }}</summary>
+            <p class="mt-2 text-[15px] text-[#515866] leading-[1.65]">{{ faq.answer }}</p>
+          </details>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-20">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-5">
+        <h2 class="font-display text-[32px] font-bold">Contact {{ event.organizer }}</h2>
+        <p class="mt-4 text-[#515866]">Email: <a href="mailto:{{ event.contact_email }}" class="text-[#3f80c1] hover:underline">{{ event.contact_email }}</a></p>
+        {% if event.contact_phone %}<p class="mt-2 text-[#515866]">Phone: <a href="tel:{{ event.contact_phone }}" class="text-[#3f80c1] hover:underline">{{ event.contact_phone }}</a></p>{% endif %}
+        {% if whatsapp_group_url %}<p class="mt-2 text-[#515866]">Community: <a href="{{ whatsapp_group_url }}" target="_blank" rel="noopener noreferrer" class="text-[#3f80c1] hover:underline">Join WhatsApp Group</a></p>{% endif %}
+        <p class="mt-2 text-[#515866]">{{ event.location_name }}, {{ event.location_city }}</p>
+        {% if event.google_maps_url %}<p class="mt-2"><a href="{{ event.google_maps_url }}" target="_blank" rel="noopener noreferrer" class="text-[#3f80c1] hover:underline">Open in Google Maps</a></p>{% endif %}
+      </div>
+      <form method="post" action="{% url 'events:home' %}#contact" class="lg:col-span-7 rounded-[6px] border border-[#dfe3ec] bg-[#f4f5f8] p-6 sm:p-8 space-y-4">
+        {% csrf_token %}
+        {{ contact_form.website }}
+        {% for field in contact_form.visible_fields %}
+          <div>
+            <label for="{{ field.id_for_label }}" class="block text-[14px] font-medium mb-1">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}<p class="mt-1 text-[13px] text-red-700">{{ field.errors|join:" " }}</p>{% endif %}
+          </div>
+        {% endfor %}
+        <button type="submit" class="rounded-[4px] bg-[#171622] px-6 py-2.5 text-[15px] font-semibold text-white hover:bg-[#3f80c1]">Send Message</button>
+      </form>
+    </div>
+  </section>
+</main>
+{% endblock %}

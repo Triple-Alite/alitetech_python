@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Registration Link Pending | {{ event.event_name }}{% endblock %}
+{% block content %}
+<main class="mx-auto max-w-xl px-4 py-24 text-center space-y-5">
+  <h1 class="font-display text-[32px] font-bold text-[#171622]">Registration Link Pending</h1>
+  <p class="text-[#515866] leading-[1.7]">
+    The official external Google Forms registration URL for {{ event.event_name }} has not been published yet.
+    Contact <a href="mailto:{{ event.contact_email }}" class="text-[#3f80c1] underline">{{ event.contact_email }}</a> for updates.
+  </p>
+  <a href="{% url 'events:home' %}" class="inline-flex rounded-[4px] bg-[#3f80c1] px-6 py-3 text-[15px] font-semibold text-white hover:bg-[#326ea9]">Return Home</a>
+</main>
+{% endblock %}
