@@ -124,11 +124,11 @@ export function ContactSection({ settings, onOpenCodeOfConduct }: ContactSection
                 </div>
               )}
 
-              {whatsappUrl && (
-                <div className="flex items-start gap-3">
-                  <MessageCircle className="h-5 w-5 text-[#3f80c1] shrink-0 mt-0.5" aria-hidden="true" />
-                  <div>
-                    <p className="font-semibold text-[#171622]">WhatsApp Community</p>
+              <div className="flex items-start gap-3">
+                <MessageCircle className="h-5 w-5 text-[#3f80c1] shrink-0 mt-0.5" aria-hidden="true" />
+                <div>
+                  <p className="font-semibold text-[#171622]">WhatsApp Community</p>
+                  {whatsappUrl ? (
                     <a
                       href={whatsappUrl}
                       target="_blank"
@@ -138,9 +138,13 @@ export function ContactSection({ settings, onOpenCodeOfConduct }: ContactSection
                       <span>Join WhatsApp Group</span>
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
-                  </div>
+                  ) : (
+                    <p className="mt-0.5 text-[13.5px] text-[#6d7688]">
+                      Official WhatsApp group link will be posted here once available.
+                    </p>
+                  )}
                 </div>
-              )}
+              </div>
 
               <div className="flex items-start gap-3">
                 <MapPin className="h-5 w-5 text-[#3f80c1] shrink-0 mt-0.5" aria-hidden="true" />

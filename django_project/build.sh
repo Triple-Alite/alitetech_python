@@ -14,4 +14,7 @@ python manage.py migrate --no-input
 echo "==> Seeding initial workshop content"
 python manage.py seed_workshop
 
+echo "==> Ensuring admin account exists (if DJANGO_SUPERUSER_* env vars are set)"
+python manage.py ensure_admin
+
 echo "==> Build finished successfully"

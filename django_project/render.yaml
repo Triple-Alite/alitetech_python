@@ -23,6 +23,12 @@ services:
         value: "alitetech.tech@gmail.com"
       - key: CONTACT_PHONE
         value: "+2348110356620"
+      - key: DJANGO_SUPERUSER_USERNAME
+        sync: false
+      - key: DJANGO_SUPERUSER_EMAIL
+        sync: false
+      - key: DJANGO_SUPERUSER_PASSWORD
+        sync: false
       - key: DATABASE_URL
         fromDatabase:
           name: alitetech-workshop-db
