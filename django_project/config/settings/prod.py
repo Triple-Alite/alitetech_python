@@ -18,10 +18,11 @@ if render_hostname and render_hostname not in ALLOWED_HOSTS:
 
 database_url = os.environ.get("DATABASE_URL", "").strip()
 if database_url:
+    is_external_render = "render.com" in database_url or "sslmode=require" in database_url
     DATABASES["default"] = dj_database_url.parse(
         database_url,
         conn_max_age=600,
-        ssl_require=True,
+        ssl_require=is_external_render,
     )
 
 raw_csrf = os.environ.get("CSRF_TRUSTED_ORIGINS", "")

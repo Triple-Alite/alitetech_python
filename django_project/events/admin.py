@@ -30,6 +30,7 @@ class EventSettingsAdmin(admin.ModelAdmin):
 @admin.register(LearningOutcome)
 class LearningOutcomeAdmin(admin.ModelAdmin):
     list_display = ("order", "title")
+    list_display_links = ("title",)
     list_editable = ("order",)
     search_fields = ("title", "description")
 
@@ -53,6 +54,7 @@ class ScheduleItemAdmin(admin.ModelAdmin):
 @admin.register(InstructorProfile)
 class InstructorProfileAdmin(admin.ModelAdmin):
     list_display = ("order", "name", "title", "is_placeholder")
+    list_display_links = ("name",)
     list_editable = ("order", "is_placeholder")
     search_fields = ("name", "title", "skills_text")
 
@@ -60,6 +62,7 @@ class InstructorProfileAdmin(admin.ModelAdmin):
 @admin.register(FaqItem)
 class FaqItemAdmin(admin.ModelAdmin):
     list_display = ("order", "question")
+    list_display_links = ("question",)
     list_editable = ("order",)
     search_fields = ("question", "answer")
 
