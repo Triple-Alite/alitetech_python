@@ -1,16 +1,35 @@
 :root {
   --brand-blue: #3f80c1;
+  --brand-blue-dark: #326ea9;
   --brand-charcoal: #171622;
   --brand-surface: #f4f5f8;
   --brand-border: #dfe3ec;
+  --brand-muted: #515866;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+  color: #171622;
+  background-color: #ffffff;
 }
 
 body {
-  font-family: "DM Sans", system-ui, sans-serif;
+  font-family: "DM Sans", system-ui, -apple-system, sans-serif;
 }
 
 h1, h2, h3, h4, .font-display {
-  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-family: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  text-wrap: balance;
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:focus-visible {
+  outline: 2px solid #3f80c1;
+  outline-offset: 2px;
 }
 
 [x-cloak] {
@@ -18,11 +37,19 @@ h1, h2, h3, h4, .font-display {
 }
 
 /* Pixel-verified undistorted crop of the 1599x1599 ALITETECH logo */
-.logo-crop-light,
+.logo-crop-light {
+  position: relative;
+  display: block;
+  width: 152px;
+  aspect-ratio: 1407 / 214;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
 .logo-crop-dark {
   position: relative;
   display: block;
-  width: 148px;
+  width: 138px;
   aspect-ratio: 1407 / 214;
   overflow: hidden;
   flex-shrink: 0;
@@ -36,6 +63,8 @@ h1, h2, h3, h4, .font-display {
   max-width: none;
   left: -6.54%;
   top: -310.75%;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 .logo-crop-light img {
@@ -54,6 +83,7 @@ h1, h2, h3, h4, .font-display {
 input[type="text"],
 input[type="email"],
 input[type="url"],
+input[type="tel"],
 textarea {
   width: 100%;
   border-radius: 4px;
@@ -62,4 +92,29 @@ textarea {
   padding: 10px 14px;
   font-size: 15px;
   color: #171622;
+}
+
+input[type="text"]::placeholder,
+input[type="email"]::placeholder,
+input[type="url"]::placeholder,
+textarea::placeholder {
+  color: #8690a2;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="url"]:focus,
+textarea:focus {
+  border-color: #3f80c1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -1,21 +1,100 @@
 {% extends "base.html" %}
 {% block title %}Code of Conduct | {{ event.event_name }}{% endblock %}
 {% block content %}
-<main class="mx-auto max-w-[820px] px-4 sm:px-6 lg:px-8 py-16 space-y-8">
-  <a href="{% url 'events:home' %}" class="text-[14px] font-medium text-[#3f80c1] hover:underline">&larr; Back to Workshop Home</a>
-  <h1 class="font-display text-[40px] font-bold text-[#171622]">Code of Conduct</h1>
-  <p class="text-[#515866] leading-[1.7]">Applies to all participants, instructors, mentors, and organisers at {{ event.event_name }}.</p>
-  <section class="space-y-2 border-t border-[#dfe3ec] pt-6">
-    <h2 class="text-[22px] font-bold">Respectful &amp; Inclusive Participation</h2>
-    <p class="text-[#353a46] leading-[1.7]">We welcome beginners of all ages and backgrounds. Treat everyone with respect, patience, and professionalism during lectures, labs, breaks, and online communication.</p>
-  </section>
-  <section class="space-y-2">
-    <h2 class="text-[22px] font-bold">Zero Tolerance for Harassment</h2>
-    <p class="text-[#353a46] leading-[1.7]">Offensive comments, intimidation, deliberate disruption, discrimination, unwanted attention, or mocking anyone's skill level will not be tolerated. Violators may be removed from the workshop.</p>
-  </section>
-  <section class="space-y-2">
-    <h2 class="text-[22px] font-bold">Reporting &amp; Organiser Response</h2>
-    <p class="text-[#353a46] leading-[1.7]">Report any concern immediately to an organiser on site, email <a href="mailto:{{ event.contact_email }}" class="text-[#3f80c1] underline">{{ event.contact_email }}</a>{% if event.contact_phone %}, or call <a href="tel:{{ event.contact_phone }}" class="text-[#3f80c1] underline">{{ event.contact_phone }}</a>{% endif %}. Reports are handled confidentially, acknowledged promptly, and reviewed impartially with zero tolerance for retaliation.</p>
-  </section>
+<main class="w-full bg-white py-14 sm:py-20">
+  <div class="mx-auto max-w-[820px] px-4 sm:px-6 lg:px-8">
+    <a href="{% url 'events:home' %}" class="inline-flex items-center gap-2 text-[14px] font-medium text-[#3f80c1] hover:underline mb-8">
+      <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6 6-6-6 6-6" />
+      </svg>
+      <span>Back to Workshop Home</span>
+    </a>
+
+    <h1 class="font-display text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.1] tracking-[-0.025em] text-[#171622]">
+      Code of Conduct
+    </h1>
+    <p class="mt-4 text-[16.5px] leading-[1.65] text-[#515866]">
+      Applies to all participants, instructors, mentors, volunteers, and organisers attending the
+      {{ event.event_name }} at {{ event.location_name }}.
+    </p>
+
+    <div class="mt-12 space-y-10 border-t border-[#dfe3ec] pt-10 text-[15.5px] leading-[1.7] text-[#353a46]">
+      <section>
+        <h2 class="text-[22px] font-bold text-[#171622]">1. Our Commitment</h2>
+        <p class="mt-3">
+          {{ event.organizer }} is dedicated to providing a welcoming, safe, and respectful
+          learning environment for everyone, regardless of age, gender, gender identity or
+          expression, background, ethnicity, religion, disability, academic discipline, or prior
+          programming experience. Every attendee deserves the freedom to ask beginner questions
+          and learn at their own pace without intimidation or ridicule.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-[22px] font-bold text-[#171622]">2. Expected Behaviour</h2>
+        <ul class="mt-3 list-disc pl-5 space-y-2">
+          <li>Treat fellow participants, mentors, library staff, and guests with patience and respect.</li>
+          <li>Use clear, inclusive, and professional language during discussions, labs, and presentations.</li>
+          <li>Respect personal boundaries, seating, shared equipment, and the rules of the Engineering Library.</li>
+          <li>Give constructive feedback on code and beginner projects—critique ideas thoughtfully, never people.</li>
+          <li>Listen attentively when others are asking questions or sharing their work.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-[22px] font-bold text-[#171622]">3. Zero Tolerance for Harassment</h2>
+        <p class="mt-3">
+          Harassment of any form is strictly prohibited during the workshop, breaks, and any
+          official online communication channel associated with the event. Unacceptable behaviour
+          includes offensive or discriminatory comments, intimidation, deliberate disruption,
+          mocking someone's skill level or background, inappropriate physical contact, or recording
+          individuals after they ask not to be recorded.
+        </p>
+        <p class="mt-3">
+          Organisers may issue a warning or ask any person who violates this Code of Conduct to
+          leave the workshop immediately.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-[22px] font-bold text-[#171622]">4. Reporting Procedures</h2>
+        <p class="mt-3">
+          If you experience or witness unacceptable behaviour, or notice any situation that
+          affects participant safety or inclusion, please report it right away:
+        </p>
+        <div class="mt-5 rounded-[6px] border border-[#dfe3ec] bg-[#f4f5f8] p-6 space-y-3">
+          <div>
+            <p class="font-semibold text-[#171622]">Official Reporting Email</p>
+            <a href="mailto:{{ event.contact_email }}?subject=Code%20of%20Conduct%20Report%20-%20Python%20Workshop%202027" class="text-[#3f80c1] hover:underline font-medium">{{ event.contact_email }}</a>
+            <p class="mt-1 text-[14px] text-[#515866]">
+              Include the date/time, location within the venue, a brief description of what happened,
+              and any individuals involved or witnesses if you feel comfortable sharing.
+            </p>
+          </div>
+          {% if contact_tel_href %}
+            <div class="pt-3 border-t border-[#dfe3ec]">
+              <p class="font-semibold text-[#171622]">Organiser Phone Line</p>
+              <a href="{{ contact_tel_href }}" class="text-[#3f80c1] hover:underline font-medium tabular-nums">{{ event.contact_phone }}</a>
+            </div>
+          {% endif %}
+          <p class="text-[14.5px] text-[#353a46] pt-3 border-t border-[#dfe3ec]">
+            <strong>In person during the workshop:</strong> Speak privately with any member of
+            the {{ event.organizer }} organising team or an instructor at the check-in desk.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-[22px] font-bold text-[#171622]">5. How Organisers Will Respond</h2>
+        <ol class="mt-3 list-decimal pl-5 space-y-2.5">
+          <li><strong>Confidentiality:</strong> Reports are handled discreetly and shared only with organisers needed to address the issue safely.</li>
+          <li><strong>Prompt acknowledgement:</strong> In-person reports receive immediate attention; email reports are acknowledged promptly.</li>
+          <li><strong>Support first:</strong> Our immediate priority is ensuring the safety and well-being of the person raising the concern.</li>
+          <li><strong>Fair review and action:</strong> Organisers review relevant details impartially and take appropriate action, from a private warning to removal from the event.</li>
+          <li><strong>No retaliation:</strong> Retaliation against anyone who submits a report in good faith will not be tolerated.</li>
+        </ol>
+      </section>
+    </div>
+  </div>
 </main>
 {% endblock %}

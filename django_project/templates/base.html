@@ -5,92 +5,227 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{% block title %}{{ event.event_name }} | FUT Minna{% endblock %}</title>
-    <meta name="description" content="{{ event.event_name }} — {{ event.theme }} Free two-day physical workshop at {{ event.location_name }} on {{ event.date_label }}." />
+    <meta
+      name="description"
+      content="Official website for the {{ event.event_name }}. Join us {{ event.date_label }} at {{ event.location_name }} for free hands-on Python training."
+    />
+    <meta
+      name="keywords"
+      content="ALITETECH, Python workshop Nigeria, FUT Minna, Python beginners workshop 2027, Minna tech event, learn Python Niger State"
+    />
     <meta property="og:title" content="{{ event.event_name }}" />
-    <meta property="og:description" content="{{ event.theme }} Free hands-on Python training on {{ event.date_label }} at FUT Minna." />
+    <meta
+      property="og:description"
+      content="{{ event.theme }} Free two-day physical workshop at {{ event.location_name }} on {{ event.date_label }}."
+    />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="{% static 'images/alitetech-logo.png' %}" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23171622'/%3E%3Cpath d='M24 21L13 32l11 11M40 21l11 11-11 11M35 17l-6 30' stroke='%233F80C1' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#171622" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23171622'/%3E%3Cpath d='M24 21L13 32l11 11M40 21l11 11-11 11M35 17l-6 30' stroke='%233F80C1' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+              sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+            },
+          },
+        },
+      };
+    </script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <link rel="stylesheet" href="{% static 'css/brand.css' %}" />
   </head>
-  <body class="bg-white text-[#171622] antialiased" x-data="{ mobileOpen: false }">
-    <header class="sticky top-0 z-40 h-[68px] bg-white/95 backdrop-blur-sm border-b border-[#dfe3ec]">
+  <body
+    class="min-h-screen flex flex-col bg-white text-[#171622] antialiased selection:bg-[#3f80c1]/20 selection:text-[#171622]"
+    x-data="{ mobileOpen: false }"
+  >
+    <!-- Sticky 3-Zone Top Navigation -->
+    <header class="sticky top-0 z-40 h-[68px] w-full bg-white/95 backdrop-blur-sm border-b border-[#dfe3ec]">
       <div class="mx-auto flex h-full max-w-[1200px] items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
-        <a href="{% url 'events:home' %}" class="inline-flex items-center shrink-0" aria-label="{{ event.organizer }} Home">
+        <!-- Zone 1: Brand mark -->
+        <a
+          href="{% url 'events:home' %}"
+          aria-label="{{ event.event_name }} Home"
+          class="inline-flex items-center whitespace-nowrap shrink-0 py-1"
+        >
           <span class="logo-crop-light">
             <img src="{% static 'images/alitetech-logo.png' %}" alt="{{ event.organizer }} logo" />
           </span>
         </a>
-        <nav class="hidden md:flex items-center gap-7 text-[15px] font-medium text-[#515866]">
-          <a href="{% url 'events:home' %}#about" class="hover:text-[#171622] whitespace-nowrap">About</a>
-          <a href="{% url 'events:home' %}#curriculum" class="hover:text-[#171622] whitespace-nowrap">Curriculum</a>
-          <a href="{% url 'events:home' %}#schedule" class="hover:text-[#171622] whitespace-nowrap">Schedule</a>
-          <a href="{% url 'events:home' %}#faq" class="hover:text-[#171622] whitespace-nowrap">FAQ</a>
-          <a href="{% url 'events:home' %}#contact" class="hover:text-[#171622] whitespace-nowrap">Contact</a>
+
+        <!-- Zone 2: Navigation links -->
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-7 text-[15px] font-medium text-[#515866]">
+          <a href="{% url 'events:home' %}#about" class="whitespace-nowrap shrink-0 py-1 transition-colors hover:text-[#171622]">About</a>
+          <a href="{% url 'events:home' %}#curriculum" class="whitespace-nowrap shrink-0 py-1 transition-colors hover:text-[#171622]">Curriculum</a>
+          <a href="{% url 'events:home' %}#schedule" class="whitespace-nowrap shrink-0 py-1 transition-colors hover:text-[#171622]">Schedule</a>
+          <a href="{% url 'events:home' %}#faq" class="whitespace-nowrap shrink-0 py-1 transition-colors hover:text-[#171622]">FAQ</a>
+          <a href="{% url 'events:home' %}#contact" class="whitespace-nowrap shrink-0 py-1 transition-colors hover:text-[#171622]">Contact</a>
         </nav>
+
+        <!-- Zone 3: Single Primary Action + Mobile Menu Toggle -->
         <div class="flex items-center gap-3 shrink-0">
-          <a href="{% url 'events:register' %}" {% if registration_url %}target="_blank" rel="noopener noreferrer"{% endif %} class="hidden sm:inline-flex items-center rounded-[4px] bg-[#3f80c1] px-5 py-2.5 text-[14px] font-semibold text-white hover:bg-[#326ea9] whitespace-nowrap">
+          <a
+            href="{% url 'events:register' %}"
+            {% if registration_url %}target="_blank" rel="noopener noreferrer"{% endif %}
+            class="hidden sm:inline-flex items-center justify-center rounded-[4px] bg-[#3f80c1] px-5 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#326ea9] whitespace-nowrap shrink-0"
+          >
             Register for Free
           </a>
-          <button type="button" class="md:hidden p-2 rounded border border-[#dfe3ec]" @click="mobileOpen = !mobileOpen" aria-label="Toggle navigation menu">
-            <span x-show="!mobileOpen">Menu</span>
-            <span x-show="mobileOpen">Close</span>
+
+          <button
+            type="button"
+            @click="mobileOpen = !mobileOpen"
+            :aria-expanded="mobileOpen.toString()"
+            aria-label="Toggle navigation menu"
+            class="inline-flex md:hidden h-11 w-11 items-center justify-center rounded-[4px] text-[#171622] hover:bg-[#f4f5f8] transition-colors"
+          >
+            <svg x-show="!mobileOpen" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg x-show="mobileOpen" x-cloak class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
           </button>
         </div>
       </div>
-      <div x-show="mobileOpen" x-cloak class="md:hidden border-b border-[#dfe3ec] bg-white px-4 py-4 space-y-2">
-        <a href="{% url 'events:home' %}#about" @click="mobileOpen = false" class="block py-2 text-[15px]">About</a>
-        <a href="{% url 'events:home' %}#curriculum" @click="mobileOpen = false" class="block py-2 text-[15px]">Curriculum</a>
-        <a href="{% url 'events:home' %}#schedule" @click="mobileOpen = false" class="block py-2 text-[15px]">Schedule</a>
-        <a href="{% url 'events:home' %}#faq" @click="mobileOpen = false" class="block py-2 text-[15px]">FAQ</a>
-        <a href="{% url 'events:home' %}#contact" @click="mobileOpen = false" class="block py-2 text-[15px]">Contact</a>
-        <a href="{% url 'events:code_of_conduct' %}" @click="mobileOpen = false" class="block py-2 text-[15px] text-[#515866]">Code of Conduct</a>
-        <a href="{% url 'events:register' %}" {% if registration_url %}target="_blank" rel="noopener noreferrer"{% endif %} class="block text-center rounded-[4px] bg-[#3f80c1] px-5 py-3 text-[15px] font-semibold text-white">Register for Free</a>
+
+      <!-- Mobile drawer -->
+      <div x-show="mobileOpen" x-cloak class="md:hidden border-b border-[#dfe3ec] bg-white shadow-sm">
+        <nav aria-label="Mobile navigation" class="mx-auto max-w-[1200px] px-4 py-4 flex flex-col gap-1">
+          <a href="{% url 'events:home' %}" @click="mobileOpen = false" class="py-3 px-2 text-[15px] font-medium text-[#171622] hover:bg-[#f4f5f8] rounded-[4px]">Home</a>
+          <a href="{% url 'events:home' %}#about" @click="mobileOpen = false" class="py-3 px-2 text-[15px] font-medium text-[#171622] hover:bg-[#f4f5f8] rounded-[4px]">About</a>
+          <a href="{% url 'events:home' %}#curriculum" @click="mobileOpen = false" class="py-3 px-2 text-[15px] font-medium text-[#171622] hover:bg-[#f4f5f8] rounded-[4px]">Curriculum</a>
+          <a href="{% url 'events:home' %}#schedule" @click="mobileOpen = false" class="py-3 px-2 text-[15px] font-medium text-[#171622] hover:bg-[#f4f5f8] rounded-[4px]">Schedule</a>
+          <a href="{% url 'events:home' %}#faq" @click="mobileOpen = false" class="py-3 px-2 text-[15px] font-medium text-[#171622] hover:bg-[#f4f5f8] rounded-[4px]">FAQ</a>
+          <a href="{% url 'events:home' %}#contact" @click="mobileOpen = false" class="py-3 px-2 text-[15px] font-medium text-[#171622] hover:bg-[#f4f5f8] rounded-[4px]">Contact</a>
+          <a href="{% url 'events:code_of_conduct' %}" @click="mobileOpen = false" class="py-3 px-2 text-[15px] font-medium text-[#515866] hover:bg-[#f4f5f8] rounded-[4px]">Code of Conduct</a>
+          <div class="pt-3 mt-2 border-t border-[#dfe3ec]">
+            <a
+              href="{% url 'events:register' %}"
+              {% if registration_url %}target="_blank" rel="noopener noreferrer"{% endif %}
+              @click="mobileOpen = false"
+              class="flex w-full items-center justify-center rounded-[4px] bg-[#3f80c1] px-5 py-3 text-[15px] font-semibold text-white hover:bg-[#326ea9]"
+            >
+              Register for Free
+            </a>
+          </div>
+        </nav>
       </div>
     </header>
 
     {% if messages %}
-      <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 pt-6 space-y-2">
+      <div class="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8 pt-6 space-y-2">
         {% for msg in messages %}
-          <p class="rounded-[4px] border px-4 py-3 text-[14px] font-medium {% if msg.tags == 'error' %}border-red-300 bg-red-50 text-red-800{% else %}border-emerald-300 bg-emerald-50 text-emerald-800{% endif %}">
+          <p
+            role="{% if msg.tags == 'error' %}alert{% else %}status{% endif %}"
+            class="rounded-[4px] border px-4 py-3 text-[14px] font-medium {% if msg.tags == 'error' %}border-[#d64545]/40 bg-[#fff5f5] text-[#9f2323]{% else %}border-[#2f7d4d]/30 bg-[#f2fbf5] text-[#1d5b35]{% endif %}"
+          >
             {{ msg }}
           </p>
         {% endfor %}
       </div>
     {% endif %}
 
-    {% block content %}{% endblock %}
+    <div class="flex-1">
+      {% block content %}{% endblock %}
+    </div>
 
+    <!-- Full 4-Column Brand Footer -->
     <footer class="w-full bg-[#171622] text-white border-t border-white/10">
-      <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-14 flex flex-col md:flex-row justify-between gap-10">
-        <div>
-          <span class="logo-plate-dark">
-            <span class="logo-crop-dark">
-              <img src="{% static 'images/alitetech-logo.png' %}" alt="{{ event.organizer }} logo" />
-            </span>
-          </span>
-          <p class="mt-4 text-[14px] text-[#c5cbd8] max-w-sm">
-            {{ event.event_name }} · {{ event.location_name }}, {{ event.location_city }}.
-          </p>
+      <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 py-14">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+          <div class="md:col-span-5">
+            <a href="{% url 'events:home' %}" aria-label="{{ event.organizer }} Home" class="inline-block">
+              <span class="logo-plate-dark">
+                <span class="logo-crop-dark">
+                  <img src="{% static 'images/alitetech-logo.png' %}" alt="{{ event.organizer }} logo" />
+                </span>
+              </span>
+            </a>
+            <p class="mt-5 text-[15px] leading-[1.65] text-[#c5cbd8] max-w-sm">
+              {{ event.event_name }}. Promoting practical Python programming, digital literacy, and
+              accessible technology education in Nigeria.
+            </p>
+            <p class="mt-4 text-[14px] text-[#a7aec0]">
+              {{ event.location_name }}, {{ event.location_city }}
+            </p>
+          </div>
+
+          <div class="md:col-span-2">
+            <h3 class="text-[14px] font-semibold text-white mb-4">Workshop</h3>
+            <ul class="space-y-2.5 text-[14px] text-[#c5cbd8]">
+              <li><a href="{% url 'events:home' %}#about" class="hover:text-white transition-colors">About</a></li>
+              <li><a href="{% url 'events:home' %}#outcomes" class="hover:text-white transition-colors">Outcomes</a></li>
+              <li><a href="{% url 'events:home' %}#curriculum" class="hover:text-white transition-colors">Curriculum</a></li>
+              <li><a href="{% url 'events:home' %}#schedule" class="hover:text-white transition-colors">Schedule</a></li>
+              <li><a href="{% url 'events:home' %}#instructors" class="hover:text-white transition-colors">Instructors</a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-2">
+            <h3 class="text-[14px] font-semibold text-white mb-4">Information</h3>
+            <ul class="space-y-2.5 text-[14px] text-[#c5cbd8]">
+              <li><a href="{% url 'events:home' %}#faq" class="hover:text-white transition-colors">FAQ</a></li>
+              <li><a href="{% url 'events:code_of_conduct' %}" class="hover:text-white transition-colors">Code of Conduct</a></li>
+              <li><a href="{% url 'events:home' %}#contact" class="hover:text-white transition-colors">Contact</a></li>
+              <li><a href="/admin/" class="hover:text-white transition-colors">Event Admin</a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-3">
+            <h3 class="text-[14px] font-semibold text-white mb-4">Organiser Contact</h3>
+            <p class="text-[14px] text-[#c5cbd8]">
+              <a href="mailto:{{ event.contact_email }}" class="hover:text-white underline underline-offset-4 decoration-white/30">
+                {{ event.contact_email }}
+              </a>
+            </p>
+            {% if contact_tel_href %}
+              <p class="mt-2 text-[14px] text-[#c5cbd8]">
+                <a href="{{ contact_tel_href }}" class="hover:text-white underline underline-offset-4 decoration-white/30 tabular-nums">
+                  {{ event.contact_phone }}
+                </a>
+              </p>
+            {% endif %}
+            {% if whatsapp_group_url %}
+              <p class="mt-2 text-[14px] text-[#c5cbd8]">
+                <a href="{{ whatsapp_group_url }}" target="_blank" rel="noopener noreferrer" class="hover:text-white underline underline-offset-4 decoration-white/30">
+                  Join WhatsApp Group
+                </a>
+              </p>
+            {% endif %}
+            <p class="mt-3 text-[14px] text-[#a7aec0]">
+              {{ event.date_label }} · {{ event.registration_fee_label }} Registration
+            </p>
+
+            {% if social_links %}
+              <div class="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-[14px] text-[#c5cbd8]">
+                {% for s in social_links %}
+                  <a href="{{ s.href }}" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">{{ s.short }}</a>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
         </div>
-        <div class="flex flex-wrap gap-6 text-[14px] text-[#c5cbd8]">
-          <a href="{% url 'events:home' %}#about" class="hover:text-white">About</a>
-          <a href="{% url 'events:home' %}#curriculum" class="hover:text-white">Curriculum</a>
-          <a href="{% url 'events:home' %}#schedule" class="hover:text-white">Schedule</a>
-          <a href="{% url 'events:code_of_conduct' %}" class="hover:text-white">Code of Conduct</a>
-          <a href="mailto:{{ event.contact_email }}" class="hover:text-white">{{ event.contact_email }}</a>
-          {% if event.contact_phone %}<a href="tel:{{ event.contact_phone }}" class="hover:text-white">{{ event.contact_phone }}</a>{% endif %}
-          {% if whatsapp_group_url %}<a href="{{ whatsapp_group_url }}" target="_blank" rel="noopener noreferrer" class="hover:text-white">Join WhatsApp Group</a>{% endif %}
+
+        <div class="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[13px] text-[#a7aec0]">
+          <p>&copy; 2027 {{ event.organizer }}. All rights reserved.</p>
+          <p>{{ event.theme }}</p>
         </div>
-      </div>
-      <div class="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 pb-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-2 text-[13px] text-[#a7aec0]">
-        <p>&copy; 2027 {{ event.organizer }}. All rights reserved.</p>
-        <p>{{ event.theme }}</p>
       </div>
     </footer>
   </body>

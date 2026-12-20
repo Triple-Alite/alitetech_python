@@ -12,6 +12,14 @@ from .models import (
 )
 
 
+def _format_hours(minutes: int) -> str:
+    hours = minutes / 60
+    if hours.is_integer():
+        whole = int(hours)
+        return f"{whole} hr" if whole == 1 else f"{whole} hrs"
+    return f"{hours:.1f} hrs"
+
+
 @require_http_methods(["GET", "POST"])
 def home(request):
     event = EventSettings.get_solo()
@@ -30,15 +38,15 @@ def home(request):
     else:
         form = ContactForm()
 
-    day1_modules = CurriculumModule.objects.filter(day=1)
-    day2_modules = CurriculumModule.objects.filter(day=2)
+    day1_modules = list(CurriculumModule.objects.filter(day=1))
+    day2_modules = list(CurriculumModule.objects.filter(day=2))
 
     context = {
         "outcomes": LearningOutcome.objects.all(),
         "day1_modules": day1_modules,
         "day2_modules": day2_modules,
-        "day1_hours": round(sum(m.duration_minutes for m in day1_modules) / 60, 1),
-        "day2_hours": round(sum(m.duration_minutes for m in day2_modules) / 60, 1),
+        "day1_hours_label": _format_hours(sum(m.duration_minutes for m in day1_modules)),
+        "day2_hours_label": _format_hours(sum(m.duration_minutes for m in day2_modules)),
         "day1_schedule": ScheduleItem.objects.filter(day=1),
         "day2_schedule": ScheduleItem.objects.filter(day=2),
         "instructors": InstructorProfile.objects.all(),
