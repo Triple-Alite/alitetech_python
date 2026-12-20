@@ -40,11 +40,18 @@ python manage.py test events
 ## Render Deployment (Free Subdomain, Custom Domain Ready)
 
 1. Push this repository to GitHub/GitLab.
-2. In Render, choose **New → Blueprint** and select `django_project/render.yaml` (or create a **Web Service** with root directory `django_project`, build command `./build.sh`, start command `gunicorn config.wsgi:application --log-file -`, and attach a free PostgreSQL database).
+2. Either:
+   - **Blueprint (recommended):** In Render, choose **New → Blueprint**. It automatically reads `render.yaml` at the repo root (which sets `rootDir: django_project`).
+   - **Manual Web Service:** Set:
+     - **Root Directory:** `django_project` *(important — leaving this blank causes `No such file or directory: 'requirements.txt'`)*
+     - **Build Command:** `bash build.sh`
+     - **Start Command:** `gunicorn config.wsgi:application --log-file -`
+     - Attach a free Render PostgreSQL database.
 3. Ensure these environment variables are set:
    - `DJANGO_SETTINGS_MODULE=config.settings.prod`
    - `SECRET_KEY` (auto-generated strong random string)
    - `DATABASE_URL` (linked from Render PostgreSQL)
    - `REGISTRATION_URL` (optional; can also be managed in Django Admin)
+   - `WHATSAPP_GROUP_URL` (optional; can also be managed in Django Admin)
 4. Run `python manage.py createsuperuser` via Render Shell to access `/admin/`.
 5. Render assigns a free `*.onrender.com` subdomain automatically (`RENDER_EXTERNAL_HOSTNAME` is picked up for `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS`). When you are ready for a custom domain later, add it in Render and include it in `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS`.
